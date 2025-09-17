@@ -38,9 +38,19 @@ contract Voting {
             isEligible[msg.sender] = true;    //making voter eligible
     }
 
-    function getCandidates() public view returns(Candidate[] memory){  //get all candidates
-        return candidates;  
+    function getCandidates() external view returns (string[] memory names,uint[] memory ids,uint[] memory voteCounts) {
+    uint length = candidates.length;
+    names = new string[](length);
+    ids = new uint[](length);
+    voteCounts = new uint[](length);
+
+    for (uint i = 0; i < length; i++) {
+        Candidate storage candidate = candidates[i];
+        names[i] = candidate.name;
+        ids[i] = candidate.id;
+        voteCounts[i] = candidate.voteCount;
     }
+}
 
     function vote(uint _candidateId) external{   //for voting
         require(!trackVotes[msg.sender], "Already voted");
